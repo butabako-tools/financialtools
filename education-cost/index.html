@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="小学校・中学校・高校から大学・短大まで、公立・私立の進路を選んで教育費の目安を試算できます。">
+  <meta name="theme-color" content="#fffaf7">
+  <title>教育費はいくらかかる？進路別ざっくり試算 | ぶたの貯金箱</title>
+  <style>
+    :root { --ink:#17383c; --muted:#587174; --pink:#f27f8e; --gold:#f4a900; --paper:#fffaf7; --line:#d9e2df; --mint:#e9f4f0; --soft:#f5e9e8; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",Meiryo,sans-serif; line-height:1.7; }
+    main { width:min(920px,100%); margin:0 auto; padding:24px 16px 48px; }
+    header { padding:24px; border:1px solid #ead6d4; border-radius:18px; background:var(--soft); }
+    .brand { color:#a54453; font-size:.85rem; font-weight:750; letter-spacing:.04em; }
+    h1 { margin:.4em 0; font-size:clamp(1.55rem,4vw,2.25rem); line-height:1.35; }
+    header p { margin:.5em 0 0; color:#405d60; }
+    section { margin-top:18px; padding:22px; border:1px solid var(--line); border-radius:16px; background:#fff; box-shadow:0 5px 18px #17383c0a; }
+    h2 { margin:0 0 12px; font-size:1.2rem; }
+    .lede { color:var(--muted); margin:0 0 15px; font-size:.9rem; }
+    .choices { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:13px; }
+    label { display:block; font-weight:650; font-size:.94rem; }
+    label span { display:block; margin-bottom:5px; }
+    select { width:100%; padding:11px 12px; border:1px solid #aebfbc; border-radius:9px; color:var(--ink); background:white; font:inherit; }
+    select:focus-visible, a:focus-visible { outline:3px solid #f4a90088; outline-offset:2px; }
+    .hint { margin:6px 0 0; color:var(--muted); font-size:.8rem; font-weight:400; }
+    .summary { display:grid; grid-template-columns:1fr auto; align-items:center; gap:16px; padding:18px; border:1px solid #f5c9ce; border-radius:13px; background:#fff0f1; }
+    .summary-label { font-weight:700; }
+    .summary small { display:block; color:var(--muted); font-weight:400; }
+    .summary strong { font-size:clamp(1.5rem,5vw,2.15rem); white-space:nowrap; font-variant-numeric:tabular-nums; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; min-width:590px; }
+    th,td { padding:11px 9px; border-bottom:1px solid var(--line); text-align:right; vertical-align:middle; }
+    th { color:#fff; background:#285b60; font-size:.85rem; }
+    th:first-child,td:first-child { text-align:left; }
+    td:nth-child(2) { text-align:left; }
+    td.money { font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .bar-track { height:8px; margin-top:5px; overflow:hidden; border-radius:99px; background:#edf1ef; }
+    .bar { height:100%; width:0; border-radius:99px; background:var(--pink); transition:width .2s ease; }
+    .bar-cell { min-width:110px; }
+    .total-line { display:flex; justify-content:space-between; gap:12px; margin-top:12px; padding-top:12px; border-top:2px solid var(--line); font-weight:750; }
+    .note { margin:14px 0 0; padding:13px 15px; border-left:4px solid var(--gold); border-radius:4px 10px 10px 4px; background:#fff8e5; font-size:.88rem; }
+    .links { display:grid; gap:10px; }
+    .links a { display:block; padding:13px 15px; border:1px solid var(--line); border-radius:10px; color:#245b61; background:#f8fcfa; font-weight:700; text-decoration:none; }
+    .links a:hover { border-color:var(--pink); text-decoration:underline; }
+    details { margin-top:12px; }
+    summary { cursor:pointer; font-weight:700; }
+    .sources { padding-left:1.2em; font-size:.86rem; }
+    .sources li { margin:.6em 0; }
+    .sources a { color:#245b61; overflow-wrap:anywhere; }
+    footer { margin-top:18px; color:var(--muted); font-size:.82rem; }
+    @media (max-width:620px) { main {padding:14px 11px 32px} header,section {padding:17px} .choices {grid-template-columns:1fr} .summary {grid-template-columns:1fr; gap:2px} .summary strong {white-space:normal} }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after {scroll-behavior:auto!important;transition:none!important} }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">ぶたの貯金箱｜元信金の家計ツール</div>
+      <h1>教育費って、進路によっていくら違う？</h1>
+      <p>小学校から高校、大学・短大まで、公立・私立の進路を選んで費用の目安を見てみましょう。まず必要額の全体像をつかむための概算ツールです。</p>
+    </header>
+
+    <section aria-labelledby="route-heading">
+      <h2 id="route-heading">進路を選んでください</h2>
+      <p class="lede">子ども1人分の目安です。小学校から高校までは各段階を通う年数分、大学等は進路を1つ選んで合算します。</p>
+      <div class="choices">
+        <label><span>小学校（6年間）</span><select id="elementary"><option value="public">公立</option><option value="private">私立</option></select></label>
+        <label><span>中学校（3年間）</span><select id="junior"><option value="public">公立</option><option value="private">私立</option></select></label>
+        <label><span>高校・全日制（3年間）</span><select id="high"><option value="public">公立</option><option value="private">私立</option></select></label>
+        <label><span>高校卒業後の進路</span><select id="higher">
+          <option value="national" selected>4年制大学：国立</option>
+          <option value="publicUniLocal">4年制大学：公立・地域内入学</option>
+          <option value="publicUniOutside">4年制大学：公立・地域外入学</option>
+          <option value="privateUni">4年制大学：私立</option>
+          <option value="publicCollegeLocal">短期大学・2年：公立・地域内入学</option>
+          <option value="publicCollegeOutside">短期大学・2年：公立・地域外入学</option>
+          <option value="privateCollege">短期大学・2年：私立</option>
+          <option value="none">大学・短大へ進学しない（ここまで）</option>
+        </select><p class="hint">公立大学・公立短大は、入学料が地域内・地域外で異なる場合があります。</p></label>
+      </div>
+    </section>
+
+    <section aria-labelledby="result-heading" aria-live="polite">
+      <h2 id="result-heading">選んだ進路の費用目安</h2>
+      <div class="summary"><div class="summary-label">小学校から選択した進路までの合計<small>10,000円単位に丸めて表示</small></div><strong id="grandTotal">—</strong></div>
+      <div class="table-wrap" style="margin-top:16px">
+        <table>
+          <thead><tr><th scope="col">段階</th><th scope="col">選択した進路</th><th scope="col">期間</th><th scope="col">期間合計の目安</th><th scope="col">構成比</th></tr></thead>
+          <tbody>
+            <tr><td>小学校</td><td id="elemRoute">—</td><td>6年</td><td class="money" id="elemCost">—</td><td class="bar-cell"><span id="elemShare">—</span><div class="bar-track"><div class="bar" id="elemBar" role="progressbar" aria-label="小学校の費用割合" aria-valuemin="0" aria-valuemax="100"></div></div></td></tr>
+            <tr><td>中学校</td><td id="juniorRoute">—</td><td>3年</td><td class="money" id="juniorCost">—</td><td class="bar-cell"><span id="juniorShare">—</span><div class="bar-track"><div class="bar" id="juniorBar" role="progressbar" aria-label="中学校の費用割合" aria-valuemin="0" aria-valuemax="100"></div></div></td></tr>
+            <tr><td>高校（全日制）</td><td id="highRoute">—</td><td>3年</td><td class="money" id="highCost">—</td><td class="bar-cell"><span id="highShare">—</span><div class="bar-track"><div class="bar" id="highBar" role="progressbar" aria-label="高校の費用割合" aria-valuemin="0" aria-valuemax="100"></div></div></td></tr>
+            <tr><td>大学・短大</td><td id="higherRoute">—</td><td id="higherYears">—</td><td class="money" id="higherCost">—</td><td class="bar-cell"><span id="higherShare">—</span><div class="bar-track"><div class="bar" id="higherBar" role="progressbar" aria-label="大学・短大の費用割合" aria-valuemin="0" aria-valuemax="100"></div></div></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="total-line"><span>年数で単純平均した場合（参考）</span><span id="yearAverage">—</span></div>
+      <p class="note"><strong>費用の範囲に注意：</strong>小学校〜高校は、文科省調査の「学習費総額」（学校教育費・給食費・学校外活動費）です。調査年度に家計が実際に負担した額の平均で、支援や減免後の支出が反映される場合があります。大学・短大は、入学料・授業料・施設設備費を年数分で試算しています。範囲が違うため単純比較ではありません。受験準備、通学・一人暮らしの生活費、大学等の個別の奨学金・授業料支援、将来の物価上昇は含みません。実際の費用は学校・学部・家庭の選択で変わります。</p>
+    </section>
+
+    <section aria-labelledby="next-heading">
+      <h2 id="next-heading">必要額が見えたら、準備額を考える</h2>
+      <div class="links">
+        <a href="積立額シミュレーター.html">目標額と準備期間から、毎月の積立目安を試算する</a>
+      </div>
+      <p class="hint">2つのHTMLファイルを同じフォルダーに置くと、このリンクから移動できます。</p>
+    </section>
+
+    <section aria-labelledby="source-heading">
+      <h2 id="source-heading">出典と計算の前提</h2>
+      <p>全国平均・標準額を使った目安です。データは2026年12月2日時点で確認できた文部科学省資料に基づきます。</p>
+      <details>
+        <summary>出典を開く</summary>
+        <ul class="sources">
+          <li>小・中・高校：文部科学省「令和5年度子供の学習費調査結果のポイント」（2026年1月16日訂正）。各学段の6年・3年・3年合計を使用。<a href="https://www.mext.go.jp/content/20260116-mxt_chousa01-000039333_1.pdf">結果資料</a>・<a href="https://www.mext.go.jp/content/20230329-mxt_chousa01-000006070_1.pdf">調査の手引き</a></li>
+          <li>私立大学・私立短大：文部科学省「令和7年度 私立大学等入学者に係る初年度学生納付金等調査」。授業料・入学料・施設設備費の全平均を使用。大学4年・短大2年として単純計算。<a href="https://www.mext.go.jp/content/20251226-mxt_sigakujo-000046463_1.pdf">資料を開く</a></li>
+          <li>国立大学：授業料年額535,800円、入学料282,000円の標準額を使用。大学ごとに異なる場合があります。<a href="https://www.mext.go.jp/content/20250901-mxt_hojinka-000044632_3.pdf">文部科学省資料を開く</a></li>
+          <li>公立大学：文部科学省「国公私立大学の授業料等の推移」（令和7年度）。授業料536,520円／年、入学料は地域内平均224,369円・地域外平均382,806円で計算。<a href="https://www.mext.go.jp/content/20251226-mxt_sigakujo-000046463_4.pdf">資料を開く</a></li>
+          <li>公立短大：令和7年度昼間部の授業料377,357円／年、入学料は地域内平均129,786円・地域外平均225,050円で計算。<a href="https://www.mext.go.jp/a_menu/koutou/tandai/1312330.htm">文部科学省資料を開く</a></li>
+        </ul>
+      </details>
+      <p class="hint">小・中・高校の金額は令和5年度の支出実績を基にした平均です。大学・短大の額は令和7年度入学者の費用水準が続くと仮定した概算で、在学中の値上がりや学部による差を反映していません。</p>
+    </section>
+    <footer>入力した進路はこのページ内だけで計算し、送信・保存しません。特定の学校や金融商品を勧めるものではありません。教育資金の必要額を考えるための参考情報です。</footer>
+  </main>
+  <script>
+    const schoolCosts = {
+      elementary: { public:2199594, private:10449096, years:6 },
+      junior: { public:1627350, private:4681077, years:3 },
+      high: { public:1790862, private:3537783, years:3 }
+    };
+    const higherCosts = {
+      none: { label:"選択なし", years:0, cost:0 },
+      national: { label:"国立（標準額）", years:4, cost:282000+535800*4 },
+      publicUniLocal: { label:"公立・地域内", years:4, cost:224369+536520*4 },
+      publicUniOutside: { label:"公立・地域外", years:4, cost:382806+536520*4 },
+      privateUni: { label:"私立（全学部平均）", years:4, cost:240365+(968069+172550)*4 },
+      publicCollegeLocal: { label:"公立短大・地域内", years:2, cost:129786+377357*2 },
+      publicCollegeOutside: { label:"公立短大・地域外", years:2, cost:225050+377357*2 },
+      privateCollege: { label:"私立短大（全平均）", years:2, cost:236054+(734328+170132)*2 }
+    };
+    const yen = new Intl.NumberFormat("ja-JP", { style:"currency", currency:"JPY", maximumFractionDigits:0 });
+    const approx = value => Math.round(value/10000)*10000;
+    const set = (id, text) => { document.getElementById(id).textContent = text; };
+    function update() {
+      const selected = ["elementary","junior","high"].map(id => document.getElementById(id).value);
+      const amounts = selected.map((type,i) => schoolCosts[["elementary","junior","high"][i]][type]);
+      const higher = higherCosts[document.getElementById("higher").value];
+      const costs = [...amounts, higher.cost];
+      const years = 12 + higher.years;
+      const total = costs.reduce((a,b)=>a+b,0);
+      const labels = selected.map(type => type === "public" ? "公立" : "私立");
+      set("elemRoute",labels[0]); set("juniorRoute",labels[1]); set("highRoute",labels[2]);
+      set("higherRoute",higher.label); set("higherYears",higher.years ? `${higher.years}年` : "—");
+      set("elemCost",yen.format(approx(amounts[0]))); set("juniorCost",yen.format(approx(amounts[1])));
+      set("highCost",yen.format(approx(amounts[2]))); set("higherCost",higher.years ? yen.format(approx(higher.cost)) : "—");
+      set("grandTotal",yen.format(approx(total)));
+      set("yearAverage",yen.format(approx(total/years)) + "／年");
+      const shares=costs.map(cost=>total ? cost/total*100 : 0);
+      ["elem","junior","high","higher"].forEach((prefix,i)=>{
+        set(`${prefix}Share`,i===3 && !higher.years ? "—" : `${Math.round(shares[i])}%`);
+        document.getElementById(`${prefix}Bar`).style.width=`${shares[i]}%`;
+        document.getElementById(`${prefix}Bar`).setAttribute("aria-valuenow",String(Math.round(shares[i])));
+      });
+    }
+    ["elementary","junior","high","higher"].forEach(id=>document.getElementById(id).addEventListener("change",update));
+    update();
+  </script>
+</body>
+</html>
