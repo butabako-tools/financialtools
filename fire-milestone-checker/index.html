@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="毎月の生活費と現在の金融資産を入力するだけ。生活防衛資金からサイドFIRE・FIREまで、9つの目標金額と達成状況をチェックできます。">
+<title>生活防衛資金・FIRE目標チェック｜Butabako</title>
+<style>
+:root{--primary:#4f46e5;--primary-dark:#4338ca;--bg:#f3f4f6;--card:#fff;--text:#1f2937;--muted:#6b7280;--border:#e5e7eb;--soft:#eef2ff;--green:#15803d;--green-soft:#f0fdf4}
+*{box-sizing:border-box}
+body{margin:0;padding:22px 14px;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;line-height:1.65}
+.container{max-width:920px;margin:0 auto}
+header{text-align:center;margin:6px 0 22px}
+.brand{font-size:.78rem;font-weight:800;letter-spacing:.13em;color:var(--primary)}
+h1{font-size:clamp(1.5rem,5vw,2.15rem);line-height:1.35;margin:7px 0}
+header p{font-size:.92rem;color:var(--muted);margin:0}
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:21px;margin:15px 0;box-shadow:0 6px 18px rgba(15,23,42,.035)}
+h2{font-size:1.1rem;margin:0 0 15px}
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.field label{display:block;font-size:.88rem;font-weight:700;margin-bottom:6px}
+.input-wrap{display:flex;align-items:center;gap:8px}
+input{width:100%;min-width:0;padding:12px;border:1px solid #cbd5e1;border-radius:9px;font:inherit;font-size:1rem}
+input:focus{outline:3px solid rgba(79,70,229,.14);border-color:var(--primary)}
+.unit{white-space:nowrap;color:var(--muted);font-size:.88rem}
+.hint{font-size:.76rem;color:var(--muted);margin-top:5px}
+.summary{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:17px}
+.summary-item{background:var(--soft);border-radius:12px;padding:14px;text-align:center}
+.summary-label{font-size:.78rem;color:#4338ca;font-weight:700}
+.summary-value{font-size:clamp(1.35rem,4vw,1.9rem);font-weight:850;color:var(--primary);overflow-wrap:anywhere}
+.summary-sub{font-size:.75rem;color:#596579}
+.progress-track{height:12px;background:#e5e7eb;border-radius:99px;overflow:hidden;margin:12px 0 5px}
+.progress-fill{height:100%;width:0;background:var(--primary);border-radius:99px;transition:width .2s}
+.progress-caption{font-size:.82rem;color:var(--muted);text-align:center}
+.milestones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.milestone{border:1px solid var(--border);border-radius:13px;padding:14px;min-width:0}
+.milestone.done{border-color:#86c99b;background:var(--green-soft)}
+.m-top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.m-name{font-weight:750;font-size:.92rem;line-height:1.4}
+.m-months{font-size:.72rem;color:var(--muted);white-space:nowrap}
+.status{font-size:.72rem;font-weight:750;padding:3px 8px;border-radius:99px;background:#f3f4f6;color:#596579;white-space:nowrap}
+.done .status{background:#dcfce7;color:#166534}
+.m-amount{font-size:1.18rem;font-weight:850;margin:9px 0 2px;overflow-wrap:anywhere}
+.m-detail{font-size:.78rem;color:var(--muted)}
+.m-bar{height:7px;background:#e8eaf0;border-radius:99px;overflow:hidden;margin-top:10px}
+.m-bar span{display:block;height:100%;background:#818cf8;border-radius:99px}
+.done .m-bar span{background:#16a34a}
+.section-note{font-size:.8rem;color:var(--muted);margin:12px 0 0}
+.notice{padding:14px 15px;background:#fffbeb;border:1px solid #fde68a;border-radius:11px;font-size:.82rem;color:#78350f;margin-top:13px}
+.note{font-size:.82rem;color:#4b5563;background:#f9fafb;border:1px solid var(--border);padding:14px;border-radius:11px;margin-top:12px}
+.note strong{color:var(--text)}
+footer{text-align:center;color:var(--muted);font-size:.8rem;margin:22px 0 8px}
+@media(max-width:620px){.input-grid,.milestones{grid-template-columns:1fr}.card{padding:17px}.summary{gap:8px}.summary-item{padding:11px}}
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+  <div class="brand">BUTABAKO FINANCIAL TOOLS</div>
+  <h1>生活防衛資金・FIRE目標チェック</h1>
+  <p>生活費と今の金融資産を入力して、あなたの資産形成マイルストーンを確認しよう！</p>
+</header>
+
+<section class="card">
+  <h2>📝 まずは2つの数字を入力</h2>
+  <div class="input-grid">
+    <div class="field">
+      <label for="monthlyExpense">毎月の生活費</label>
+      <div class="input-wrap"><input id="monthlyExpense" type="number" min="1" step="1000" value="250000" inputmode="numeric"><span class="unit">円／月</span></div>
+      <div class="hint">家賃・食費・光熱費など、毎月必要な支出の合計</div>
+    </div>
+    <div class="field">
+      <label for="currentAssets">現在の金融資産</label>
+      <div class="input-wrap"><input id="currentAssets" type="number" min="0" step="10000" value="1000000" inputmode="numeric"><span class="unit">円</span></div>
+      <div class="hint">預貯金・株式・投資信託などの合計額</div>
+    </div>
+  </div>
+  <div class="summary">
+    <div class="summary-item">
+      <div class="summary-label">あなたのFIRE目標額</div>
+      <div class="summary-value" id="fireTarget">—</div>
+      <div class="summary-sub">生活費300か月分（25年分）</div>
+    </div>
+    <div class="summary-item">
+      <div class="summary-label">FIRE目標の達成度</div>
+      <div class="summary-value" id="fireProgress">—</div>
+      <div class="summary-sub" id="fireGap">—</div>
+    </div>
+  </div>
+  <div class="progress-track" aria-label="FIRE目標の達成度"><div class="progress-fill" id="fireBar"></div></div>
+  <div class="progress-caption" id="progressCaption">入力値に応じて自動で更新されます</div>
+</section>
+
+<section class="card">
+  <h2>🏁 9つの資産形成マイルストーン</h2>
+  <p class="section-note">目標額は「毎月の生活費 × 月数」で計算しています。今の資産がどこまで到達しているかチェックしてみよう。</p>
+  <div class="milestones" id="milestones" aria-live="polite"></div>
+  <div class="notice"><strong>ここはあくまで目安！</strong><br>1〜6か月分は生活防衛資金の目安として、すぐに使える預貯金で確保することをおすすめします。12か月分以降は、現金だけでなく投資資産も含めた資産形成の目標として見てください。</div>
+</section>
+
+<section class="card">
+  <h2>📌 このツールの見方と注意点</h2>
+  <div class="note">
+    <strong>生活防衛資金について</strong><br>
+    生活費3〜6か月分は、急な失業や収入減少などに備えるための一般的な目安です。雇用形態、家族構成、収入の安定性などによって必要額は変わります。
+  </div>
+  <div class="note">
+    <strong>保険の見直しラインについて</strong><br>
+    資産が12か月分・60か月分に到達しても、医療保険や貯蓄性保険を解約すべきとは限りません。公的保障、保障内容、解約返戻金、健康状態、家族構成などを確認して判断してください。
+  </div>
+  <div class="note">
+    <strong>働き方・車の購入について</strong><br>
+    資産額だけで退職できるか、車を現金購入できるかは決まりません。継続的な収入、将来の支出、車両価格や維持費なども考慮が必要です。
+  </div>
+  <div class="note">
+    <strong>FIRE目標について</strong><br>
+    生活費300か月分は25年分の生活費に相当する簡易的な目標です。運用益、インフレ、税金、社会保険料、年金、将来の支出変化、資産を取り崩す順番によるリスクなどは反映していません。この金額で一生働かずに暮らせることを保証するものではありません。
+  </div>
+  <p class="section-note">※このツールは資産形成の目安を可視化するための簡易シミュレーターです。個別の金融商品や保険の契約・解約、退職などを推奨するものではありません。</p>
+</section>
+
+<footer>Powered by Butabako</footer>
+</div>
+<script>
+const milestones = [
+  {months:1, name:'スタートライン'},
+  {months:3, name:'最低限の生活防衛資金'},
+  {months:6, name:'理想的な生活防衛資金'},
+  {months:12, name:'医療保険の見直しライン'},
+  {months:60, name:'貯蓄性保険の見直しライン'},
+  {months:120, name:'働き方を見直すライン'},
+  {months:200, name:'車を現金で買える余裕'},
+  {months:240, name:'サイドFIRE目標'},
+  {months:300, name:'FIRE目標'}
+];
+const yen = n => Math.round(n).toLocaleString('ja-JP') + '円';
+function update(){
+  const expense = Number(document.getElementById('monthlyExpense').value);
+  const assets = Number(document.getElementById('currentAssets').value);
+  const valid = Number.isFinite(expense) && expense > 0 && Number.isFinite(assets) && assets >= 0;
+  if(!valid){
+    document.getElementById('fireTarget').textContent='入力を確認';
+    document.getElementById('fireProgress').textContent='—';
+    document.getElementById('fireGap').textContent='生活費は1円以上、金融資産は0円以上で入力';
+    document.getElementById('fireBar').style.width='0%';
+    document.getElementById('progressCaption').textContent='正しい金額を入力してください';
+    document.getElementById('milestones').innerHTML='';
+    return;
+  }
+  const target = expense * 300;
+  const progress = assets / target * 100;
+  document.getElementById('fireTarget').textContent=yen(target);
+  document.getElementById('fireProgress').textContent=progress.toFixed(1)+'%';
+  document.getElementById('fireGap').textContent=assets >= target ? 'FIRE目標額に到達！' : '目標まであと '+yen(target-assets);
+  document.getElementById('fireBar').style.width=Math.min(100,progress)+'%';
+  document.getElementById('progressCaption').textContent=progress >= 100 ? '設定したFIRE目標額に到達しています（将来の生活を保証するものではありません）' : 'FIRE目標まで '+yen(target-assets)+'／'+yen(target);
+  document.getElementById('milestones').innerHTML=milestones.map(m=>{
+    const amount=expense*m.months;
+    const done=assets>=amount;
+    const ratio=Math.min(100,assets/amount*100);
+    const detail=done ? '目標を '+yen(assets-amount)+' 上回っています' : 'あと '+yen(amount-assets);
+    return '<article class="milestone '+(done?'done':'')+'">'+
+      '<div class="m-top"><div class="m-name">'+m.name+'</div><span class="status">'+(done?'達成！':'これから')+'</span></div>'+
+      '<div class="m-months">生活費 '+m.months+'か月分</div>'+
+      '<div class="m-amount">'+yen(amount)+'</div>'+
+      '<div class="m-detail">'+detail+'</div>'+
+      '<div class="m-bar"><span style="width:'+ratio.toFixed(2)+'%"></span></div>'+
+    '</article>';
+  }).join('');
+}
+document.querySelectorAll('#monthlyExpense,#currentAssets').forEach(el=>el.addEventListener('input',update));
+update();
+</script>
+</body>
+</html>
