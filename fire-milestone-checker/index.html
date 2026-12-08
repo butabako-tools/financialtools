@@ -136,7 +136,9 @@ const yen = n => Math.round(n).toLocaleString('ja-JP') + '円';
 function update(){
   const expense = Number(document.getElementById('monthlyExpense').value);
   const assets = Number(document.getElementById('currentAssets').value);
-  const valid = Number.isFinite(expense) && expense > 0 && Number.isFinite(assets) && assets >= 0;
+  const assetsRaw = document.getElementById('currentAssets').value.trim();
+  const expenseRaw = document.getElementById('monthlyExpense').value.trim();
+  const valid = expenseRaw !== '' && assetsRaw !== '' && Number.isFinite(expense) && expense > 0 && Number.isFinite(assets) && assets >= 0;
   if(!valid){
     document.getElementById('fireTarget').textContent='入力を確認';
     document.getElementById('fireProgress').textContent='—';
